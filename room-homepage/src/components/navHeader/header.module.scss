@@ -1,0 +1,74 @@
+@use '../../app/variables' as vars;
+@use '../../app/mixins' as mixins;
+
+.navHeader {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    padding-left: vars.$spacing * 3;
+    padding-top: vars.$spacing * 6;
+    z-index: 20;
+
+    @include mixins.breakpoint(tablet) {
+        padding-left: vars.$spacing * 8;
+    }
+
+    @include mixins.breakpoint(desktop) {
+        padding-right: vars.$spacing * 8;
+        justify-content: start;
+        gap: vars.$spacing * 7;
+    }
+
+    .logoContainer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+
+        @include mixins.breakpoint(desktop) {
+            display: inline;
+            width: auto;
+        }
+    }
+
+    .navMenu {
+        background-color: transparent;
+        border: none;
+        @include mixins.breakpoint(desktop) {
+            display: none;
+        }
+    }
+
+    .navLinks {
+        display: none;
+        @include mixins.breakpoint(desktop) {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: start;
+            gap: vars.$spacing * 4;
+        }
+
+        li {
+            list-style: none;
+            color: vars.$white;
+            position: relative;
+            cursor: pointer;
+        }
+    }
+
+    .selected {
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 2px;
+            background-color: vars.$white;
+        }
+    }
+}

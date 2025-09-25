@@ -1,0 +1,78 @@
+@use './_variables.scss' as vars;
+@use './mixins' as mixins;
+
+
+$font-weights: (
+    regular: 400,
+    medium: 500,
+    semi-bold: 600,
+    bold: 700
+);
+
+@mixin text-format($font-size, $font-weight, $line-height, $letter-spacing) {
+    font-family: vars.$font-league-spartan;
+    font-size: $font-size;
+  	font-weight: $font-weight;
+    line-height: $line-height;
+  	letter-spacing: $letter-spacing;
+}
+
+.text-preset-1 {
+    @include text-format(vars.$text-display1, map-get($font-weights, 'semi-bold'), 90%, -2px);
+}
+
+.text-preset-2 {
+    @include text-format(vars.$text-display2, map-get($font-weights, 'semi-bold'), 100%, -2px);
+}
+
+.text-preset-3-bold {
+    @include text-format(vars.$text-body1, map-get($font-weights, 'bold'), 140%, 7px);
+}
+
+.text-preset-3-semi-bold {
+    @include text-format(vars.$text-body1, map-get($font-weights, 'semi-bold'), 100%, -0.7px);
+}
+
+.text-preset-3-medium {
+    @include text-format(vars.$text-body1, map-get($font-weights, 'medium'), 140%, -0.5px);
+}
+
+.text-preset-4 {
+    @include text-format(vars.$text-body2, map-get($font-weights, 'regular'), 100%, 12.5px);
+}
+
+body {
+   background-color: vars.$white;
+   display: flex;
+   flex-direction: column;
+   gap: vars.$spacing * 6;
+   padding: 0px;
+   margin: 0px;
+   position: relative;;
+
+   @include mixins.breakpoint(desktop) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0px;
+   }
+}
+
+button {
+    cursor: pointer;
+    background-color: transparent;
+    border: none;
+}
+
+.displayImage {
+    width: 100%;
+    height: 238px;
+    position: relative;
+
+    @include mixins.breakpoint(tablet) {
+        height: 300px;
+    }
+
+    @include mixins.breakpoint(desktop) {
+        height: 266px;
+    }    
+}

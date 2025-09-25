@@ -1,0 +1,76 @@
+@use '../../app/variables' as vars;
+@use '../../app/mixins' as mixins;
+
+.hero {
+    width: 100%;
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+
+    @include mixins.breakpoint(tablet) {
+        height: 400px;
+    }
+
+    @include mixins.breakpoint(desktop) {
+        height: 534px;
+        grid-column-start: 1;
+        grid-column-end: 3;
+    }
+
+    .iconButton {
+        background-color: vars.$black;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: vars.$spacing * 2;
+        
+        &:hover {
+            background-color: vars.$grey-800;
+        }
+
+        @include mixins.breakpoint(tablet) {
+            width: 80px;
+            height: 80px;
+        }
+    }
+
+    .buttonContainer {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: end;
+        width: 100%;
+        gap: 0px;
+        z-index: 20;
+
+        @include mixins.breakpoint(desktop) {
+            position: absolute;
+            width: fit-content;
+            right: -160px;
+            bottom: 0;
+
+        }
+    }
+}
+
+.heroOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 10;
+}
+
+.heroContent {
+    position: relative;
+    z-index: 20;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}

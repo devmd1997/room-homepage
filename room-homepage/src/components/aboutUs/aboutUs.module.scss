@@ -1,0 +1,63 @@
+@use '../../app/variables' as vars;
+@use '../../app/mixins' as mixins;
+
+.aboutUs {
+ 
+    display: flex;
+    flex-direction: column;
+    padding-inline: vars.$spacing * 4;
+    gap: vars.$spacing * 4;
+
+    @include mixins.breakpoint(tablet) {
+        padding-inline: vars.$spacing * 8;
+        gap: vars.$spacing * 3;
+    }
+
+    @include mixins.breakpoint(desktop) {
+        padding-inline: vars.$spacing * 11;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .textContent {
+        display: flex;
+        flex-direction: column;
+        writing-mode: horizontal-tb;
+        width: auto;
+        gap: vars.$spacing * 2;
+    }
+
+    .shopNowButton {
+        color: vars.$black;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        span {
+            color: vars.$black;
+            text-transform: uppercase;
+        }
+
+        @include mixins.breakpoint(tablet) {
+            gap: vars.$spacing * 3;
+            width: fit-content;
+        }
+    }
+
+    h1 {
+        color: vars.$black;
+        margin: 0px;
+    }
+
+    p {
+        writing-mode: horizontal-tb;
+        color: vars.$grey-500;
+    }
+}
+
+.secondary {
+    @include mixins.breakpoint(desktop) {
+        padding-inline: vars.$spacing * 5;
+    }
+}

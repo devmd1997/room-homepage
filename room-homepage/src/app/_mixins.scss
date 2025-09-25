@@ -1,0 +1,17 @@
+@use './variables' as vars;
+
+@mixin breakpoint($size) {
+    @if $size == tablet {
+        @media screen and (min-width: vars.$tablet) {
+            @content;
+        }
+    }
+    @else if $size == desktop {
+        @media screen and (min-width: vars.$desktop) {
+            @content;
+        }
+    }
+    @else {
+        @content;
+    }
+}
